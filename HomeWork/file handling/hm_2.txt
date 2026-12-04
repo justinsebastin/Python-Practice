@@ -1,0 +1,5 @@
+Python is a programming language.
+It is easy to learn.
+It is widely used.
+This is the new content added to the file.
+the second new line
