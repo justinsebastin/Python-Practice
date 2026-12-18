@@ -176,9 +176,9 @@ def Stock_Updation():
                 print(f"Price            : ₹{item_price}")
                 print(f"Available Stock  : {item_quantity} Kg")
                 print("-" * 60)
-                confrimation_1 = input("Enter OK to add the item = ").lower().strip()
-                
+
                 def confrimation():
+                    confrimation_1 = input("Enter OK to add the item = ").lower().strip()
                     if confrimation_1 == "ok":
                         sweets.update({item_code:(item_name,item_price)})
                         sweets_stocks.update({item_name:item_quantity_1})
@@ -203,21 +203,26 @@ def Stock_Updation():
 
     def edit_item():
         display_sweets_2()
-        sweet_number = int(input("Enter the sweet number"))
-        sweet_name = sweets[sweet_number][0]
-        change = input(f"What to do in {sweet_name}").lower().strip()
-        if change == "name":
-            name_change()
-        # elif change == "price":
-        #     price_change()
-        else:
-            print("Invalid Input type name or price")
-            edit_item()
-        def name_change():
-            new_name = input("Enter the new name of the sweet")
-            sweets[sweet_number][0] = new_name
-            sweets_stocks[new_name] = sweets_stocks.pop(sweet_name)
-        # def price_change():
+        a = int(input("Select the Sweet = "))
+        old_name = sweets[a][0]
+        old_price = sweets[a][1]
+        b = ["Name","Price","Both","Back"]
+        for i,j in enumerate(b,start =1):
+            print(i,j)
+        c = int(input("Select What to edit = "))
+        if c ==1:
+            d = input("Enter the New Name = ")
+            sweets[a] = (d,old_price)
+            back()
+        elif c == 2:
+            e = int(input("Enter the New Price per KG = ₹"))
+            sweets[a] = (old_name,e)
+        elif c == 3:
+            f = input("Enter the New Name = ")
+            g = int(input("Enter the New Price per KG = ₹"))
+            sweets[a] = (f,g)
+        elif c == 4:
+            back()
 
     def remove_item():
         display_sweets_1()
