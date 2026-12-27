@@ -1,3 +1,40 @@
+
+# sweet stall billing system
+# Details of sweets and their price for per KG and available quantity in grams
+
+sweets = {
+        1:["Laddoo",800,1500],
+        2:["Jangiri",640,1500],
+        3:["Mysore Pak",740,1500],
+        4:["Badhusha",640,1500],
+        5:["Kaju Katli",1200,1500],
+        6:["Bhadam Roll",1000,1500],
+        7:["Halwa",640,1500],
+        8:["Milk Sweets",720,1500],
+        9:["Bengal Sweets",720,1500],
+        10:["Savorits",420,1500],
+        11:["Special Savorits",460,1500]
+    }
+
+# Login Function
+def main():
+    username_stored = "Justin"
+    password_stored = "admin@123"
+    while True:
+        username = input("Enter the Username = ")
+        password = input("Enter the Password = ")
+        if username == username_stored and password == password_stored:
+            print("Login Successfully")
+            print("Hello",username)
+            menu()
+            break
+        elif username != username_stored:
+            print("Invalid Username")
+        elif password_stored != password:
+            print("Invalid Password")
+
+# Menu Function
+
 def menu():
     menu = ["Billing","Stock Checking","Stock Updation","Exit"]
     print("")
@@ -21,19 +58,10 @@ def menu():
         else:
             print("Invalid Entry")
             menu_1()
-    menu_1()        
-        
+    menu_1()  
 
-def back():
-    # numbers = [1,2,3,4,5,6,7,8,9,0]
-    print()
-    back_1 = input("Press any number to Menu option = ")
-    if back_1.isdigit() == True:
-        menu()
-    else:
-        print("Invalid Input Enter Number")
-        back()
-    
+# Exit Function
+
 def exit_program():
     choise = input("Do you want to Exit = ")
     lower_choise = choise.lower() and choise.strip()
@@ -44,53 +72,23 @@ def exit_program():
         menu()
     else:
         print("Invalid Input")
-        exit_program()    
+        exit_program()  
 
-def main():
-    username_stored = "Justin"
-    password_stored = "admin@123"
-    while True:
-        username = input("Enter the Username = ")
-        password = input("Enter the Password = ")
-        if username == username_stored and password == password_stored:
-            print("Login Successfully")
-            print("Hello",username)
-            menu()
-            break
-        elif username != username_stored:
-            print("Invalid Username")
-        elif password_stored != password:
-            print("Invalid Password")
+# Back Function
 
-sweets = {
-        1:["Laddoo",800,1500],
-        2:["Jangiri",640,1500],
-        3:["Mysore Pak",740,1500],
-        4:["Badhusha",640,1500],
-        5:["Kaju Katli",1200,1500],
-        6:["Bhadam Roll",1000,1500],
-        7:["Halwa",640,1500],
-        8:["Milk Sweets",720,1500],
-        9:["Bengal Sweets",720,1500],
-        10:["Savorits",420,1500],
-        11:["Special Savorits",460,1500]
-    }
+def back():
 
-# sweets_stocks = {
-#         "Laddoo":1500,
-#         "Jangiri":1500,
-#         "Mysore Pak":1500,
-#         "Badhusha":1500,
-#         "Kaju Katli":1200,
-#         "Bhadam Roll":1500,
-#         "Halwa":1500,
-#         "Milk Sweets":1500,
-#         "Bengal Sweets":1500,
-#         "Savorits":1500,
-#         "Special Savorits":1500,
+    print()
+    back_1 = input("Press any number to Menu option = ")
+    if back_1.isdigit() == True:
+        menu()
+    else:
+        print("Invalid Input Enter Number")
+        back()
 
-# }
-     
+
+# Display Stock Function
+    
 def display_stock():
     print("-"*100)
     print("STOCK DETAILS")
@@ -102,9 +100,11 @@ def display_stock():
         print(f"{stock_details[0]:<20}-{quantity:>5}")
     back()
 
+# Stock Updation Function
+
 def Stock_Updation():
 
-    def stock_updation_menu():
+    def stock_updation_menu(): #stock updation menu
         menu_number = [0,1,2,3,4,5,6,7,8,9]
         menu_1 = ["Main Menu","Add Item","Remove Item","Edit Item","Edit Quantity"]
         print(f"-"*25)
@@ -113,26 +113,30 @@ def Stock_Updation():
         for i in range(len(menu_1)):
             print(f"{menu_number[i]} \t\t {menu_1[i]}")
         print(f"-"*25)
-    
-        menu_choise = int(input("Enter the Menu Number = "))
-        if menu_choise == 1:
-            add_item()
-        elif menu_choise == 0:
-            menu()
-        elif menu_choise == 2:
-            remove_item()
-        elif menu_choise == 3:
-            edit_item()
-        elif menu_choise == 4:
-            quantity_updation()
-    def display():
+        try:
+            menu_choise = int(input("Enter the Menu Number = "))
+            if menu_choise == 1:
+                add_item()
+            elif menu_choise == 0:
+                menu()
+            elif menu_choise == 2:
+                remove_item()
+            elif menu_choise == 3:
+                edit_item()
+            elif menu_choise == 4:
+                quantity_updation()
+        except Exception as e:
+            print("Invalid Input :",e)
+
+
+    def display(): # For Quantity Updation Display Function
         print(f"|\t{'Sweets':<20}")
         print("-"*60)
         for key, value in sweets.items():
             print(f"|\t{key} - {value[0]:<18}")
         print("0. To complete Updation")
 
-    def display_sweets_1():
+    def display_sweets_1(): #For Remove Item function
         print("Sweets Menu")
         print(f"|\t{'Sweets':<20}\t")
         print("-"*60)
@@ -140,7 +144,7 @@ def Stock_Updation():
             print(f"|\t{key} - {value[0]:<18}\t |")
         print("0. To Finish The Selection")
 
-    def display_sweets_2():
+    def display_sweets_2(): # For Edit Item
         print("Sweets Menu and Their price for per KG")
         print(f"|\t{'Sweets':<20}\t   {'Price':>10}\t")
         print("-"*60)
@@ -257,7 +261,7 @@ def Stock_Updation():
                 confrimation()
 
         def name_edit():
-            new_name = input("Enter the New Name = ").title().strip()
+            new_name = input("Enter the New Name = ").title()
             print()
             print(f"Old Name = {old_name}")
             print(f"New Name = {new_name}")
@@ -351,6 +355,8 @@ def Billing():
     total = 0
     item  = []
 
+    # Recipt Generation and printing Function
+
     def recipt():
             #GST
             gst = (total*2.5)/100
@@ -380,6 +386,8 @@ def Billing():
             print("GRAND TOTAL =",(total+(gst+gst)-dis))
             print("-"*100)
 
+    # Menu Display Function
+
     def display():
         print("Sweets Menu and Their price for per KG")
         print(f"|\t{'Sweets':<20}\t   {'Price':>10}\t")
@@ -389,7 +397,9 @@ def Billing():
         print("0. To Finish The Selection")
 
     display()
+
     # Billing Loop
+
     while True:
         try:
             choise = int(input("Choose the Menu number = "))
@@ -409,25 +419,29 @@ def Billing():
                 print("Invalid Entry")
                 continue
         try:
-            name,price,quantity_2 = sweets[choise]
+            name,price,quantity = sweets[choise]
+
         except KeyError:
             print("Invalid Selection or Number out of range")
             continue
-
-        if choise in sweets:
-            quantity_input = int(input("Enter the quantity in GRAMS :- "))
-            quantity = quantity_input - (quantity_input % 10)
-            if quantity_input >= sweets[choise][2]:
-                print(quantity_input,"Grams not available in stock")
+        
+        try:
+            if choise in sweets:
+                quantity_input = int(input("Enter the quantity in GRAMS :- "))
+                quantity = quantity_input - (quantity_input % 10)
+                if quantity_input >= sweets[choise][2]:
+                    print(quantity_input,"Grams not available in stock")
+                    continue
+                if quantity <= 10:
+                    print("Quantity should be more than 10 grams")
+                    continue
+            else:
+                print("Ivalid Sweets")
+                print("No sweets at Menu no = ",choise)
                 continue
-            if quantity <= 10:
-                print("Quantity should be more than 10 grams")
-                continue
-        else:
-            print("Ivalid Sweets")
-            print("No sweets at Menu no = ",choise)
+        except Exception as a:
+            print("Invalid Input",a)
             continue
-        # name,price = sweets[choise]
         amount = round(price * (quantity/1000))
         total = total + amount
         quantity_unit = f"{quantity} gram"
@@ -441,38 +455,6 @@ def Billing():
     # Bill Print
     recipt()
     
-    # #GST
-    # gst = (total*2.5)/100
-    
-    # #Discounts
-
-    # if total >= 2000:
-    #     discount = 10
-    # elif total >= 1000:
-    #     discount = 5
-    # else:
-    #     discount = 0
-    # dis = (discount*total)/100
-
-    # # Bill Printing
-    # print("-"*100)
-    # print((f"{'SWEET STALL':^20}"))
-    # print((f"{'Coustomer Bill':^20}"))
-    # print("-"*100)
-    # print(f"S.No  Items           price      quantity     amount")
-    # print()
-    # for a,(i,j,k,l) in enumerate(item, start = 1):
-    #     print(f"{a}.    {i:<12}    {j:<3}        {k:<4}     {l}")
-        
-    # print("-"*100)
-    # print("SUB TOTAL",total)
-    # print("SGST 2% =",gst)
-    # print("CGST 2% =",gst)
-    # print("Discount =",dis)
-    # print("GRAND TOTAL =",(total+(gst+gst)-dis))
-    # print("-"*100)
-
     back()
 
-# main()
-menu()
+main()
